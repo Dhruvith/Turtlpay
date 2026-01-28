@@ -1,0 +1,48 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6B46C1;
+  --color-secondary: #00D9E1;
+  --color-accent: #FF6B9D;
+  --color-navy: #0A192F;
+  --color-primary-dark: #0A192F;
+  --color-accent-purple: #6B46C1;
+  --color-accent-coral: #FF6B9D;
+
+  --font-display: "Clash Display", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    @apply font-body bg-navy text-white antialiased selection:bg-secondary selection:text-navy;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+/* Advanced Utilities */
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-secondary via-white to-accent;
+}
+
+.aurora-gradient {
+  background: radial-gradient(circle at 50% 0%, rgba(107, 70, 193, 0.4) 0%, rgba(10, 25, 47, 0) 50%);
+}
